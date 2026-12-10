@@ -59,7 +59,7 @@ jobs:
             cp build/app/outputs/flutter-apk/app-${abi}-release.apk dist/travel-buddy-${TAG}-android-${abi}.apk
           done
           cp build/app/outputs/bundle/release/app-release.aab dist/travel-buddy-${TAG}-android.aab
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android
           path: dist/*
@@ -79,7 +79,7 @@ jobs:
       - run: |
           mkdir dist
           cd build/web && zip -r ../../dist/travel-buddy-${TAG}-web.zip .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web
           path: dist/*
@@ -100,7 +100,7 @@ jobs:
       - run: |
           mkdir dist
           tar -C build/linux/x64/release/bundle -czf dist/travel-buddy-${TAG}-linux-x64.tar.gz .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: dist/*
@@ -121,7 +121,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "dist/travel-buddy-$env:TAG-windows-x64.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: dist/*
