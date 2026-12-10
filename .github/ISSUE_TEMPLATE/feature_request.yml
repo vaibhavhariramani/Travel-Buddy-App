@@ -1,0 +1,19 @@
+name: ✨ Feature request
+description: Suggest an idea to make Travel Buddy better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: When I travel with friends, I wish I could ...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
