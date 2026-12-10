@@ -1,12 +1,12 @@
 {
-    "name": "travel_buddy",
-    "short_name": "travel_buddy",
+    "name": "Travel Buddy",
+    "short_name": "Travel Buddy",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0B6E99",
+    "theme_color": "#0B6E99",
+    "description": "Plan trips, split expenses with friends, track your budget and pack smarter. Free, open source and offline-first.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
