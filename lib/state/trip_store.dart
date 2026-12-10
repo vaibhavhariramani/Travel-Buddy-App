@@ -54,6 +54,13 @@ class TripStore extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   String get homeCurrency => _repository.homeCurrency;
   String get yourName => _repository.yourName;
+  String get fareToken => _repository.fareToken;
+  bool get hasFareToken => fareToken.trim().isNotEmpty;
+
+  Future<void> setFareToken(String token) async {
+    await _repository.setFareToken(token);
+    notifyListeners();
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     _themeMode = mode;

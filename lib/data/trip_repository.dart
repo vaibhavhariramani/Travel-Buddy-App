@@ -12,6 +12,11 @@ class TripRepository {
   static const _themeKey = 'travel_buddy.theme_mode';
   static const _currencyKey = 'travel_buddy.home_currency';
   static const _nameKey = 'travel_buddy.your_name';
+  static const _fareTokenKey = 'travel_buddy.travelpayouts_token';
+
+  /// Token baked in at build time with
+  /// `--dart-define=TRAVELPAYOUTS_TOKEN=...` (optional).
+  static const _buildFareToken = String.fromEnvironment('TRAVELPAYOUTS_TOKEN');
 
   final SharedPreferences _prefs;
 
@@ -40,6 +45,11 @@ class TripRepository {
 
   String get yourName => _prefs.getString(_nameKey) ?? 'You';
   Future<void> setYourName(String value) => _prefs.setString(_nameKey, value);
+
+  /// Free Travelpayouts API token for live flight fares.
+  String get fareToken => _prefs.getString(_fareTokenKey) ?? _buildFareToken;
+  Future<void> setFareToken(String value) =>
+      _prefs.setString(_fareTokenKey, value.trim());
 
   /// Serialises trips into a portable JSON backup.
   static String encodeTrips(List<Trip> trips) => jsonEncode({

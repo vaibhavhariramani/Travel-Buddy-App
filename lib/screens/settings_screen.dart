@@ -6,6 +6,7 @@ import '../data/trip_repository.dart';
 import '../services/currency_service.dart';
 import '../state/trip_store.dart';
 import '../widgets/common.dart';
+import '../widgets/fare_token_dialog.dart';
 
 const repoUrl = 'https://github.com/vaibhavhariramani/Travel-Buddy-App';
 
@@ -153,6 +154,22 @@ class SettingsScreen extends StatelessWidget {
                   ],
                   onChanged: (v) => v == null ? null : store.setHomeCurrency(v),
                 ),
+              ),
+            ]),
+            section('Deals', [
+              ListTile(
+                leading: const Icon(Icons.flight_class_outlined),
+                title: const Text('Live flight fares'),
+                subtitle: Text(
+                  store.hasFareToken
+                      ? 'Travelpayouts token saved'
+                      : 'Add a free Travelpayouts token to see real fares',
+                ),
+                trailing: Icon(
+                  store.hasFareToken ? Icons.check_circle : Icons.chevron_right,
+                  color: store.hasFareToken ? const Color(0xFF2A9D8F) : null,
+                ),
+                onTap: () => showFareTokenDialog(context),
               ),
             ]),
             section('Appearance', [
