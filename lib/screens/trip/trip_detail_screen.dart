@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import '../../models/trip.dart';
 import '../../state/trip_store.dart';
 import '../../utils/format.dart';
+import '../../services/deal_links.dart';
+import '../deals_screen.dart';
 import '../trips_screen.dart';
 import 'balances_tab.dart';
 import 'budget_tab.dart';
@@ -60,6 +62,23 @@ class _TripDetailScreenState extends State<TripDetailScreen>
           MaterialPageRoute(
             builder: (_) => TripFormScreen(trip: trip),
             fullscreenDialog: true,
+          ),
+        );
+      case 'deals':
+        final now = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => DealsScreen(
+              showBack: true,
+              initial: DealQuery(
+                fromCity: '',
+                toCity: trip.destination.split(',').first.trim(),
+                depart: trip.startDate.isBefore(today) ? today : trip.startDate,
+                returnDate: trip.endDate.isBefore(today) ? null : trip.endDate,
+                travellers: trip.travellers.length,
+              ),
+            ),
           ),
         );
       case 'share':
@@ -133,6 +152,13 @@ class _TripDetailScreenState extends State<TripDetailScreen>
               PopupMenuButton<String>(
                 onSelected: (a) => _onMenu(a, trip),
                 itemBuilder: (_) => const [
+                  PopupMenuItem(
+                    value: 'deals',
+                    child: ListTile(
+                      leading: Icon(Icons.local_offer_outlined),
+                      title: Text('Find deals'),
+                    ),
+                  ),
                   PopupMenuItem(
                     value: 'edit',
                     child: ListTile(

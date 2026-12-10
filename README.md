@@ -5,7 +5,7 @@
 # Travel Buddy
 
 **The free, open-source travel companion for you and your friends.**<br>
-Plan every day of the trip, split costs fairly, stay on budget and never forget your charger again.
+Hunt down the cheapest flights, stays, trains and buses, plan every day of the trip, split costs fairly, stay on budget and never forget your charger again.
 
 [![CI](https://github.com/vaibhavhariramani/Travel-Buddy-App/actions/workflows/ci.yml/badge.svg)](https://github.com/vaibhavhariramani/Travel-Buddy-App/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/vaibhavhariramani/Travel-Buddy-App?sort=semver&color=0B6E99)](https://github.com/vaibhavhariramani/Travel-Buddy-App/releases/latest)
@@ -30,6 +30,7 @@ Plan every day of the trip, split costs fairly, stay on budget and never forget 
 
 | | Feature | What it does |
 | :-: | --- | --- |
+| 🏷️ | **Deal hunter** | Real flight fares that travellers found in the last 48 hours, sorted cheapest first, plus a "cheapest days this month" calendar. Then compare flights, stays, trains and buses on 16 trusted sites (Google Flights, Skyscanner, Kayak, Booking.com, Airbnb, Rome2Rio, 12Go, redBus and more), each opened with your search filled in. No invented prices. |
 | 🗺️ | **Day-by-day itinerary** | A timeline for every day of the trip: flights, check-ins, sights and food stops with times, places and notes. Tick things off as you go. |
 | 🧾 | **Shared expenses** | Log who paid and who shared. Split equally between everyone or just a few people, in the trip's own currency. Search and filter by category. |
 | 🤝 | **Settle up in the fewest payments** | Live balances for every traveller and a smart "who pays whom" list that clears all debts with the minimum number of transfers. One tap copies it to your group chat. |
@@ -47,6 +48,8 @@ Plan every day of the trip, split costs fairly, stay on budget and never forget 
 | Trips | Itinerary | Expenses | Settle up |
 | :-: | :-: | :-: | :-: |
 | <img src="docs/screenshots/trips.jpg" width="200" alt="Trips"> | <img src="docs/screenshots/itinerary.jpg" width="200" alt="Itinerary"> | <img src="docs/screenshots/expenses.jpg" width="200" alt="Expenses"> | <img src="docs/screenshots/balances.jpg" width="200" alt="Balances"> |
+| **Deal hunter** | **Flight deals** | **Stays** | **Trains & buses** |
+| <img src="docs/screenshots/deals.jpg" width="200" alt="Deal hunter"> | <img src="docs/screenshots/deals-flights.jpg" width="200" alt="Flight deals"> | <img src="docs/screenshots/deals-stays.jpg" width="200" alt="Stay deals"> | <img src="docs/screenshots/deals-ground.jpg" width="200" alt="Train and bus deals"> |
 | **Budget** | **Packing** | **Add expense** | **Tools** |
 | <img src="docs/screenshots/budget.jpg" width="200" alt="Budget"> | <img src="docs/screenshots/packing.jpg" width="200" alt="Packing"> | <img src="docs/screenshots/add-expense.jpg" width="200" alt="Add expense"> | <img src="docs/screenshots/tools.jpg" width="200" alt="Tools"> |
 
@@ -80,6 +83,22 @@ Plan every day of the trip, split costs fairly, stay on budget and never forget 
 | 🍎 **iOS / macOS** | Build from source (see below). |
 
 > New here? Tap **Explore a sample trip** on the first screen to see every feature with realistic data.
+
+### 🏷️ Turn on live flight fares (free, 2 minutes)
+
+The Deal hunter's comparison links work out of the box. To also see **real fares inside the app**:
+
+1. Create a free account at [travelpayouts.com](https://www.travelpayouts.com/).
+2. Copy your token from **Profile → API token**.
+3. In Travel Buddy open **Settings → Live flight fares** and paste it. It never leaves your device except to call the fare API.
+
+Fares come from the [Aviasales Data API](https://support.travelpayouts.com/hc/en-us/articles/203956163): genuine prices that travellers found in the last 48 hours. They are cached, so always confirm on the booking site. Live fares work in the Android, iOS and desktop apps; the API doesn't allow browser calls, so the web demo shows the comparison sites only.
+
+<details>
+<summary><b>Why not live prices for hotels, trains and buses too?</b></summary>
+
+Because no free, genuine API offers them worldwide. Amadeus closed its free Self-Service API in July 2026, and Skyscanner, Booking.com, Omio and Trainline only give API access to approved business partners. Rather than scrape sites or show made-up numbers, Travel Buddy opens the real sites with your search already filled in, so you compare their live prices in one tap. If you have partner access to one of these APIs, adding it is a great contribution!
+</details>
 
 ### 🐳 Self-host with Docker
 
@@ -135,7 +154,11 @@ flowchart LR
   Calc["SplitCalculator<br/>balances · settle-up · categories"]
   Repo["TripRepository<br/>JSON on device"]
   FX["CurrencyService<br/>ECB rates + offline cache"]
+  Fares["FareService<br/>Travelpayouts fares + places"]
+  Links["Deal links<br/>16 pre-filled comparison sites"]
   UI -- watches --> Store
+  UI --> Fares
+  UI --> Links
   UI --> Calc
   Store --> Repo
   UI --> FX
@@ -147,7 +170,7 @@ lib/
 ├── models/                    # Trip, Expense, ItineraryItem, PackingItem, Settlement math
 ├── data/                      # local storage, sample trip, packing templates
 ├── state/trip_store.dart      # single source of truth, persists every change
-├── services/                  # currency rates (Frankfurter / ECB)
+├── services/                  # currency rates, live flight fares, comparison links
 ├── screens/                   # trips list, trip detail tabs, tools, settings
 └── widgets/                   # trip card, avatars, stat tiles, empty states
 ```
@@ -156,6 +179,8 @@ lib/
 
 ## 🗺️ Roadmap
 
+- [x] Deal hunter for flights, stays, trains and buses
+- [ ] Price alerts when a route gets cheaper
 - [ ] Uneven splits (by shares, percentages or exact amounts)
 - [ ] Multi-currency expenses inside one trip
 - [ ] Receipt photos and document wallet (tickets, passports)
@@ -172,7 +197,7 @@ Contributions of every size are welcome, from typo fixes to new features. Read t
 
 ## 🔐 Privacy & security
 
-Travel Buddy stores everything locally on your device. The only network request is the optional exchange-rate lookup to [frankfurter.dev](https://frankfurter.dev), which sends just the currency code. Found a vulnerability? See [SECURITY.md](SECURITY.md).
+Travel Buddy stores everything locally on your device. It only goes online when you ask it to: exchange rates from [frankfurter.dev](https://frankfurter.dev) (sends a currency code), and in the Deal hunter, place suggestions and fares from Travelpayouts (sends the route and dates you searched). Comparison sites open in your browser under their own privacy policies. Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## 📄 License
 
